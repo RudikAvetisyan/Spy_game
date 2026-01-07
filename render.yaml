@@ -1,0 +1,31 @@
+# Render Blueprint configuration for LrtesProject
+# This file defines the services to deploy on Render
+
+services:
+  # Web service - the main Django application
+  - type: web
+    name: lrtesproject
+    env: python
+    # Build command - runs build.sh
+    buildCommand: ./build.sh
+    # Start command - runs gunicorn with the Django WSGI application
+    startCommand: gunicorn LrtesProject.wsgi:application
+    # Environment variables - set these in Render dashboard or here
+    envVars:
+      # Required: Django secret key (generate a new one for production!)
+      - key: SECRET_KEY
+        generateValue: true
+      # Required: Set to False for production
+      - key: DEBUG
+        value: "False"
+      # Required: Your Render service URL (will be set automatically, but you can override)
+      - key: ALLOWED_HOSTS
+        sync: false  # Set this manually in Render dashboard with your domain
+      # Optional: CSRF trusted origins (add your Render domain)
+      - key: CSRF_TRUSTED_ORIGINS
+        sync: false  # Set this manually in Render dashboard, e.g., "https://your-app.onrender.com"
+    # Python version
+    plan: free  # Change to 'starter' or 'standard' for production
+    # Region
+    region: oregon  # Change to your preferred region
+

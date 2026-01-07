@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spy Game</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #f4f4f9;
+        }
+        .game-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            text-align: center;
+            width: 90%;
+            max-width: 400px;
+        }
+        .info-box {
+            height: 120px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 20px 0;
+            border: 2px dashed #ccc;
+            border-radius: 10px;
+            background: #fafafa;
+        }
+        .secret-text {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+        .spy-text {
+            color: #e74c3c;
+            font-size: 2rem;
+        }
+        .btn {
+            width: 100%;
+            padding: 15px;
+            font-size: 1.2rem;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        .btn-primary { background-color: #3498db; color: white; }
+        .btn-secondary { background-color: #2ecc71; color: white; }
+        .btn-danger { background-color: #95a5a6; color: white; }
+    </style>
+</head>
+<body>
+
+    <div class="game-card">
+        <h3>Խաղացող {{ player_num }}</h3>
+        
+        <div class="info-box">
+            {% if is_visible %}
+                <div class="secret-text {% if item == 'Լրտես' %}spy-text{% endif %}">
+                    {{ item }}
+                </div>
+            {% else %}
+                <div style="color: #bdc3c7;">(Սեղմեք տեսնելու համար)</div>
+            {% endif %}
+        </div>
+
+        <form method="post">
+            {% csrf_token %}
+            
+            {% if not is_visible %}
+                <button type="submit" class="btn btn-primary">Տեսնել</button>
+            {% elif is_visible and not is_last %}
+                <button type="submit" class="btn btn-danger">Թաքցնել</button>
+            {% else %}
+                <button type="submit" class="btn btn-secondary">Սկսել խաղը</button>
+            {% endif %}
+        </form>
+    </div>
+
+</body>
+</html>

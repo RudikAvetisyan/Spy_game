@@ -1,0 +1,9 @@
+# Django - latest stable version (6.0+)
+Django>=6.0,<7.0
+
+# Gunicorn - production WSGI server for Render
+gunicorn>=21.2.0
+
+# WhiteNoise - for serving static files on Render
+whitenoise>=6.6.0
+

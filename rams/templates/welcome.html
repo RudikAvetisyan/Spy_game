@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ատոմնի Լրտես</title>
+
+    <style>
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: #f7f7f7;
+            color: #222;
+            max-width: 500px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        h1 {
+            margin-bottom: 5px;
+        }
+
+        h2 {
+            margin-top: 0;
+            font-weight: 400;
+            color: #555;
+        }
+
+        form {
+            background: #ffffff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+
+        label {
+            display: block;
+            margin-bottom: 12px;
+            font-size: 14px;
+        }
+
+        select,
+        input {
+            width: 100%;
+            padding: 8px;
+            margin-top: 6px;
+            border-radius: 4px;
+            border: 1px solid #ccc;
+            font-size: 14px;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            background-color: #222;
+            color: #fff;
+            border: none;
+            border-radius: 6px;
+            font-size: 15px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #000;
+        }
+    </style>
+</head>
+<body>
+
+<h1>Բարի Գալուստ Ատոմնի Լրտես</h1>
+<h2>Խաղի կարգավորումներ</h2>
+
+<form method="post">
+    {% csrf_token %}
+
+    <label>
+        Ընդհանուր խաղացողների քանակը:
+        <select name="players" required>
+            <option value="3">3 Խաղացող</option>
+            <option value="4">4 Խաղացող</option>
+            <option value="5">5 Խաղացող</option>
+            <option value="6">6 Խաղացող</option>
+            <option value="7">7 Խաղացող</option>
+            <option value="8">8 Խաղացող</option>
+            <option value="9">9 Խաղացող</option>
+            <option value="10">10 Խաղացող</option>
+            <option value="11">11 Խաղացող</option>
+            <option value="12">12 Խաղացող</option>
+            <option value="13">13 Խաղացող</option>
+            <option value="14">14 Խաղացող</option>
+            <option value="15">15 Խաղացող</option>
+        </select>
+    </label>
+
+    <label>
+        Լրտեսների քանակը:
+        <select name="spies" required>
+            <option value="1">1 Լրտես</option>
+            <option value="2">2 Լրտես</option>
+            <option value="3">3 Լրտես</option>
+            <option value="4">4 Լրտես</option>
+            <option value="5">5 Լրտես</option>
+            <option value="6">6 Լրտես</option>
+        </select>
+    </label>
+
+    <label>
+        Ժամանակաչափ (րոպե):
+        <input type="number" name="timer" min="1" max="60" required>
+    </label>
+
+    <button type="submit">Սկսել խաղը</button>
+</form>
+
+</body>
+</html>
+
